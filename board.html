@@ -70,7 +70,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="config.js"></script>
-<script src="sql-wasm.js" onerror="this.remove()"></script>
+<script src="sql-wasm.js"></script>
 <script src="grader.js"></script>
 <script>
   const G = Grader, Q = G.Q, $ = (s) => document.querySelector(s), esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -85,10 +85,9 @@
   const fmt = (t) => t ? new Date(t).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '–';
   const dur = (a, b) => { if (!a || !b) return ''; const m = Math.round((b - a) / 60000); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
   const mk = (r, i) => (r.marks || [])[i] ?? -1, tot = (r) => (r.marks || []).reduce((s, x) => s + Math.max(0, x || 0), 0);
-  const show = (q, v) => { if (v === undefined || v === null || v === '') return ''; if (q.type === 'match') { const a = G.parseAns(v) || []; return q.terms.map((t, i) => `${t} → ${a[i] ? a[i] + '. ' + q.meanings[a[i]] : '(no answer)'}${a[i] === q.keyList[i] ? '  ✓' : '  ✗'}`).join('\n'); } if (q.type === 'mcq') { const a = G.parseAns(v); return a ? `${a}. ${q.options[a]}${a === q.answer ? '  ✓' : '  ✗ (correct: ' + q.answer + ')'}` : ''; } return v; };
   const stepMarks = (r) => G.STEPS.map(([s]) => Q.reduce((a, q, i) => a + (q.step === s ? Math.max(0, mk(r, i)) : 0), 0));
   try { R = JSON.parse(localStorage.getItem(BK) || '{}'); } catch (e) { R = {}; }
-  $('#legend').innerHTML = '<b>Questions:</b> ' + Q.map((q, i) => `<b>Q${i + 1}</b> ${esc(q.title)} (${q.marks})`).join(' · ') + ` &nbsp;·&nbsp; <span class="mk full">✓</span> full <span class="mk part">½</span> part <span class="mk zero">0</span> zero <span class="mk">–</span> not checked &nbsp;·&nbsp; Students get ${MAXC} checks on SQL questions (best counts) and 1 check on matching / multiple choice.`;
+  $('#legend').innerHTML = '<b>Questions:</b> ' + Q.map((q, i) => `<b>Q${i + 1}</b> ${esc(q.title)} (${q.marks})`).join(' · ') + ` &nbsp;·&nbsp; <span class="mk full">✓</span> full <span class="mk part">½</span> part <span class="mk zero">0</span> zero <span class="mk">–</span> not checked &nbsp;·&nbsp; Students get ${MAXC} checks per question; the best one counts.`;
 
   function paint() {
     const all = Object.entries(R).map(([id, r]) => ({ id, ...r, total: tot(r) }));
@@ -117,8 +116,8 @@
     $('#viewBox').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h1 style="font-size:30px;margin:0">${esc(r.name)} · ${esc(r.section)} · ${tot(r)}/30</h1><button class="ib" id="closeV" style="font-size:18px">✕ Close</button></div>
       <p class="sub">Started ${fmt(r.started)} · last active ${fmt(r.updated)} · ${r.finished ? 'submitted ' + fmt(r.finished) : 'not submitted'}</p>` +
       Q.map((q, i) => { const best = (r.best || {})[q.id], ans = (r.answers || {})[q.id]; return `<h3 style="margin:10px 0 0">Q${i + 1}. ${esc(q.title)} — <span style="color:#5B5BF0">${mk(r, i) < 0 ? 'not checked' : mk(r, i) + ' / ' + q.marks}</span> <small style="color:#7a80a6">(${(r.checks || [])[i] || 0} checks)</small></h3>
-        ${best ? `<div class="sub" style="margin:4px 0 0;font-size:14px">Answer that earned the best mark:</div><pre class="code">${esc(show(q, best))}</pre>` : ''}
-        ${ans !== undefined && ans !== best ? `<div class="sub" style="margin:4px 0 0;font-size:14px">Latest answer (not checked):</div><pre class="code">${esc(show(q, ans))}</pre>` : ''}${!best && ans === undefined ? '<p class="sub">No answer.</p>' : ''}`; }).join('');
+        ${best ? `<div class="sub" style="margin:4px 0 0;font-size:14px">Answer that earned the best mark:</div><pre class="code">${esc(best)}</pre>` : ''}
+        ${ans !== undefined && ans !== best ? `<div class="sub" style="margin:4px 0 0;font-size:14px">Latest code in the editor:</div><pre class="code">${esc(ans)}</pre>` : ''}${!best && ans === undefined ? '<p class="sub">No answer.</p>' : ''}`; }).join('');
     $('#viewOv').style.display = 'grid'; $('#closeV').onclick = () => $('#viewOv').style.display = 'none';
   }
   $('#viewOv').onclick = (e) => { if (e.target.id === 'viewOv') $('#viewOv').style.display = 'none'; };
@@ -136,7 +135,7 @@
   };
   $('#csvA').onclick = () => {
     const head = ['Name', 'Section', ...Q.flatMap((q, i) => [`Q${i + 1} mark`, `Q${i + 1} answer (best)`])];
-    const lines = [head.map(qv).join(',')].concat(sorted().map((r) => [r.name, r.section, ...Q.flatMap((q, i) => [mk(r, i) < 0 ? 0 : mk(r, i), show(q, (r.best || {})[q.id] || (r.answers || {})[q.id] || '')])].map(qv).join(',')));
+    const lines = [head.map(qv).join(',')].concat(sorted().map((r) => [r.name, r.section, ...Q.flatMap((q, i) => [mk(r, i) < 0 ? 0 : mk(r, i), (r.best || {})[q.id] || (r.answers || {})[q.id] || ''])].map(qv).join(',')));
     dl('G11_CIT_Final_Project_OnlineStore_Answers_' + day() + '.csv', 'text/csv', '﻿' + lines.join('\n'));
   };
   $('#json').onclick = () => dl('G11_CIT_Final_Project_OnlineStore_backup_' + day() + '.json', 'application/json', JSON.stringify(R, null, 1));
@@ -160,7 +159,6 @@
       ref.on('value', (s) => { R = s.val() || {}; cache(); $('#st').className = 'st ok'; $('#st').textContent = '● Live · saved online'; paint(); }, (e) => { $('#st').className = 'st bad'; $('#st').textContent = 'Database error: ' + e.message; });
     } catch (e) { $('#st').className = 'st bad'; $('#st').textContent = e.message + ' Showing the last saved copy.'; }
     paint(); setInterval(paint, 20000);
-    G.ready().catch(() => {});
   }
 </script>
 </body>
