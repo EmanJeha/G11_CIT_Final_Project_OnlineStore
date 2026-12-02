@@ -11,6 +11,6 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "000000000000",
   appId: "1:000000000000:web:0000000000000000"
 };
-window.SESSION_KEY = "g11t1-cit-final-library-2026";
+window.SESSION_KEY = "g11t1-cit-final-store-2026";
 window.TEACHER_PIN = "2026";
 window.MAX_CHECKS = 3;   // how many times a student may press "Check answer" on each question
