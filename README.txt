@@ -9,7 +9,7 @@ FILES (upload ALL of them, side by side, no folders):
 
 SET-UP (once, about 5 minutes)
 1. Open config.js. Copy the FIREBASE_CONFIG block from the config.js of your virtual labs and paste it
-   over the example. Keep SESSION_KEY as it is (it was changed in this version, so test records from the first version are not mixed in) (change it next year to start a fresh list).
+   over the example. Keep SESSION_KEY as it is (change it next year to start a fresh list).
    Change TEACHER_PIN to your own PIN.
 2. Create a GitHub repository, e.g. G11-CIT-Final, upload the 6 files.
 3. Settings > Pages > Deploy from a branch > main > / (root) > Save.
@@ -17,24 +17,15 @@ SET-UP (once, about 5 minutes)
    Teachers:  https://emanjeha.github.io/G11-CIT-Final/board.html   (share the link + PIN with the teachers)
    Records are saved under  sessions/<SESSION_KEY>/records  in the same Firebase database as your labs.
 
-PAPER VERSION AND ANSWER KEY (folder Teacher_Only - do NOT upload it to GitHub)
-- ..._Worksheet.pdf: the same 9 questions on paper, in last year's format (letterhead, name/class/mark box,
-  UML diagram, steps, rubric). Use it for printing or as a backup if the internet fails.
-- ..._ANSWER_KEY.pdf: the model answers in red plus a marking guide for every question.
-
 STUDENT PAGE
 - Start: FULL name (at least first + last name, letters only) and section = two digits + one capital
   letter (e.g. 11A; a small letter is turned into a capital automatically). Wrong formats are refused.
-- 9 questions with 3 question types, the same as the paper worksheet:
-    Q1, Q2, Q3, Q5, Q6, Q8  Fill in the blanks (starter code with ______ to complete)
-    Q4                      Matching (SQL term -> meaning, chosen from a list with 2 extra meanings)
-    Q7, Q9                  Multiple choice
-  Rubric: Create tables 15, Matching 5, Insert data 4, Query 2, Filtering & ordering 2, Deleting 2 = 30.
+- 9 questions, same rubric as the paper: Create tables 18, Insert data 6, Query 2, Filtering & ordering 2,
+  Deleting records 2 = 30. Each question has starter code with ______ blanks to complete.
 - Run (Ctrl+Enter): runs the SQL in that question's own practice database and shows the result table,
   the structure of the created table, or the table after the INSERT/DELETE. SQL errors get a hint.
 - Check answer: marks the answer automatically, with a list of what is right and wrong.
-  Fill-in-the-blanks questions: 3 checks (MAX_CHECKS in config.js), the BEST mark counts.
-  Matching and multiple choice: ONE check only (so students cannot simply try every option).
+  3 checks per question (MAX_CHECKS in config.js); the BEST mark counts.
 - Work is saved online automatically (and on the computer). A student who opens the page on another
   computer with the same name + section continues where they stopped.
 - Submit my project: locks the answers. A teacher can reopen it from the board (↺).

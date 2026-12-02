@@ -55,14 +55,6 @@
   table.res tr:nth-child(even) td { background: #f8f9ff; }
   .crit { list-style: none; padding: 0; margin: 8px 0 0; } .crit li { padding: 5px 10px; border-radius: 10px; margin: 4px 0; font: 700 16px Nunito; background: #f4f6ff; display: flex; gap: 10px; }
   .crit li.y { background: #dcfbee; } .crit li.n { background: #ffe3e3; } .crit li b { margin-left: auto; white-space: nowrap; }
-  .type { display: inline-block; border-radius: 999px; padding: 4px 12px; font: 900 13px Nunito; letter-spacing: .05em; margin-left: 6px; }
-  .type.fill { background: #e7e9ff; color: #3b3bc0; } .type.write { background: #f1e6ff; color: #6d36b0; } .type.match { background: #ddf4ff; color: #0b6aa8; } .type.mcq { background: #fff2d6; color: #8a5b00; }
-  .mt { border-collapse: separate; border-spacing: 0 8px; width: 100%; } .mt td { padding: 8px 10px; background: #f8f9ff; font: 700 16px Nunito; } .mt td:first-child { border-radius: 12px 0 0 12px; width: 36%; } .mt td:last-child { border-radius: 0 12px 12px 0; }
-  .mt select { width: 100%; font: 700 15px Nunito; padding: 8px; border-radius: 10px; border: 3px solid #d5e2fb; }
-  .means { columns: 2; font: 700 15px/1.6 Nunito; color: var(--soft); background: #f4f6ff; border-radius: 14px; padding: 10px 14px; margin-top: 8px; }
-  .opt { display: flex; gap: 12px; align-items: center; border: 3px solid #e1e5f5; border-radius: 14px; padding: 10px 14px; margin: 8px 0; cursor: pointer; background: #fff; }
-  .opt.sel { border-color: var(--p); background: #eef0ff; } .opt b { font: 800 20px 'Baloo 2'; width: 28px; } .opt code { background: none; font-size: 16px; }
-  .opt.right { border-color: var(--g); background: #dcfbee; } .opt.wrong { border-color: var(--r); background: #ffe3e3; }
   .tip { font: 700 14px Nunito; color: #7a80a6; }
   .ov { position: fixed; inset: 0; background: rgba(27,31,59,.55); display: grid; place-items: center; z-index: 20; padding: 16px; }
   .login { background: #fff; border-radius: 24px; padding: 26px 28px; width: min(560px, 100%); box-shadow: 0 10px 0 #c9cfe9; }
@@ -88,15 +80,15 @@
   <div id="lockMsg"></div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><b style="font:800 22px 'Baloo 2'">The scenario</b><span class="tip">Database design (UML diagram)</span></div>
-    <p class="task" style="margin:6px 0 4px">You are hired as a <b>Database Developer</b> for <b>“SouqNow”</b>, a new online store. Using the diagram, write the SQL statements to create the three tables, insert data, query it, filter and order it, and delete a record. Each question runs in its own practice database. Press <b>▶ Run</b> as often as you like to test your SQL. Press <b>✔ Check answer</b> when you are ready to be marked: you have <b id="maxC">3</b> checks for each fill-in-the-blanks question (your <b>best</b> mark counts) and <b>only one</b> check for the matching and multiple-choice questions. Question types: <span class="type fill">✏️ Fill in the blanks</span><span class="type match">🔗 Matching</span><span class="type mcq">🔘 Multiple choice</span></p>
+    <p class="task" style="margin:6px 0 4px">You are hired as a <b>Database Developer</b> for <b>“SouqNow”</b>, a new online store. Using the diagram, write the SQL statements to create the three tables, insert data, query it, filter and order it, and delete a record. Each question runs in its own practice database. Press <b>▶ Run</b> as often as you like to test your SQL. Press <b>✔ Check answer</b> when you are ready to be marked: you have <b id="maxC">3</b> checks per question and your <b>best</b> mark counts.</p>
     <div class="uml">
-      <div class="ent" style="border-color:#1C9BEF"><div class="t" style="background:#1C9BEF">📁 category</div><div class="f">category_id <i>INT PK</i></div><div class="f">name <i>VARCHAR(50)</i></div><div class="f">description <i>VARCHAR(50)</i></div></div>
+      <div class="ent" style="border-color:#1C9BEF"><div class="t" style="background:#1C9BEF">📁 category</div><div class="f">category_id <i>INT PK</i></div><div class="f">name <i>TEXT</i></div><div class="f">description <i>TEXT</i></div></div>
       <div class="link"><b>1 ─── ∗</b>one category has<br>many products</div>
-      <div class="ent" style="border-color:#9B5DE5"><div class="t" style="background:#9B5DE5">📦 product</div><div class="f">product_id <i>INT PK</i></div><div class="f">name <i>VARCHAR(50)</i></div><div class="f">price <i>REAL</i></div><div class="f">category_id <i>INT FK</i></div></div>
+      <div class="ent" style="border-color:#9B5DE5"><div class="t" style="background:#9B5DE5">📦 product</div><div class="f">product_id <i>INT PK</i></div><div class="f">name <i>TEXT</i></div><div class="f">price <i>REAL</i></div><div class="f">category_id <i>INT FK</i></div></div>
       <div class="link"><b>1 ─── ∗</b>one product is in<br>many orders</div>
-      <div class="ent" style="border-color:#12B886"><div class="t" style="background:#12B886">🧾 orders</div><div class="f">order_id <i>INT PK</i></div><div class="f">customer_name <i>VARCHAR(50)</i></div><div class="f">quantity <i>INT</i></div><div class="f">product_id <i>INT FK</i></div></div>
+      <div class="ent" style="border-color:#12B886"><div class="t" style="background:#12B886">🧾 orders</div><div class="f">order_id <i>INT PK</i></div><div class="f">customer_name <i>TEXT</i></div><div class="f">quantity <i>INT</i></div><div class="f">product_id <i>INT FK</i></div></div>
     </div>
-    <div class="tip" style="text-align:center">PK = primary key (unique id of each row) · FK = foreign key (links to the primary key of another table) · VARCHAR(50) = text of up to 50 characters · REAL = a number with decimals</div>
+    <div class="tip" style="text-align:center">PK = primary key (unique id of each row) · FK = foreign key (links to the primary key of another table) · REAL = a number with decimals</div>
   </div>
   <div class="grid">
     <div class="ql" id="ql"></div>
@@ -152,8 +144,7 @@ function checkId() {
   return ok ? { name: n, section: s } : null;
 }
 const makeId = (sec, name) => (sec + '_' + name).toLowerCase().replace(/[.#$\[\]\/\s'\-]+/g, '_');
-function blank(name, section) { return { v: 2, name, section, started: Date.now(), updated: Date.now(), finished: 0, answers: {}, best: {}, marks: Q.map(() => -1), checks: Q.map(() => 0), total: 0, max: 30, pct: 0, done: 0, totalQ: Q.length, names: Q.map((q) => q.title) }; }
-const TYPE = { fill: '✏️ Fill in the blanks', write: '⌨️ Write the SQL', match: '🔗 Matching', mcq: '🔘 Multiple choice' }, maxOf = (q) => q.checks || MAXC;
+function blank(name, section) { return { name, section, started: Date.now(), updated: Date.now(), finished: 0, answers: {}, best: {}, marks: Q.map(() => -1), checks: Q.map(() => 0), total: 0, max: 30, pct: 0, done: 0, totalQ: Q.length, names: Q.map((q) => q.title) }; }
 $('#goBtn').onclick = async () => {
   const id = checkId(); if (!id) return;
   $('#goBtn').disabled = true; $('#loginSt').textContent = 'Opening your project…';
@@ -161,7 +152,7 @@ $('#goBtn').onclick = async () => {
   let local = null; try { const L = JSON.parse(localStorage.getItem(LS) || 'null'); if (L && L.id === ID) local = L.rec; } catch (e) { }
   let remote = null;
   if (root) { try { remote = (await Promise.race([root.child(ID).once('value'), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 8000))])).val(); } catch (e) { } }
-  REC = [remote, local].filter((r) => r && r.v === 2).sort((a, b) => (b.updated || 0) - (a.updated || 0))[0] || blank(id.name, id.section);
+  REC = [remote, local].filter(Boolean).sort((a, b) => (b.updated || 0) - (a.updated || 0))[0] || blank(id.name, id.section);
   REC.name = id.name; REC.section = id.section; REC.answers ||= {}; REC.best ||= {};
   if (!REC.marks || REC.marks.length !== Q.length) REC.marks = Q.map(() => -1); if (!REC.checks || REC.checks.length !== Q.length) REC.checks = Q.map(() => 0);
   $('#loginOv').style.display = 'none'; $('#who').textContent = REC.name; $('#sec').textContent = REC.section;
@@ -195,24 +186,14 @@ function paintAll() {
   $('#submitBtn').disabled = locked(); paintList(); paintQ();
 }
 function paintQ() {
-  const q = Q[cur], code = REC.answers[q.id] ?? q.starter ?? '', left = maxOf(q) - REC.checks[cur], L = locked(), sqlQ = q.type === 'fill' || q.type === 'write';
-  const ans = G.parseAns(REC.answers[q.id]);
-  const body = sqlQ ? `<div class="ed"><div class="gut" id="gut"></div><textarea id="code" spellcheck="false" ${L ? 'disabled' : ''}>${esc(code)}</textarea></div>`
-    : q.type === 'match' ? `<table class="mt">${q.terms.map((t, i) => `<tr><td><code>${esc(t)}</code></td><td><select data-m="${i}" ${L || left <= 0 ? 'disabled' : ''}><option value="">— choose a meaning —</option>${Object.entries(q.meanings).map(([k, v]) => `<option value="${k}" ${(ans || [])[i] === k ? 'selected' : ''}>${k}. ${esc(v)}</option>`).join('')}</select></td></tr>`).join('')}</table><div class="means">${Object.entries(q.meanings).map(([k, v]) => `<div><b>${k}.</b> ${esc(v)}</div>`).join('')}</div>`
-    : Object.entries(q.options).map(([k, v]) => `<div class="opt ${ans === k ? 'sel' : ''} ${REC.checks[cur] && ans === k ? (k === q.answer ? 'right' : 'wrong') : ''}" data-o="${k}"><b>${k}</b><code>${esc(v)}</code></div>`).join('');
+  const q = Q[cur], code = REC.answers[q.id] ?? q.starter, left = MAXC - REC.checks[cur], L = locked();
   $('#qpane').innerHTML = `<div class="row" style="justify-content:space-between"><span class="pill">Question ${cur + 1} of ${Q.length} · ${esc(q.step)}</span><b style="font:800 20px 'Baloo 2';color:var(--p)">${REC.marks[cur] < 0 ? 'not checked yet' : 'best mark ' + REC.marks[cur]} / ${q.marks}</b></div>
-    <h2 class="qh" style="margin-top:8px">${cur + 1}. ${esc(q.title)} <span class="type ${q.type}">${TYPE[q.type]}</span></h2><p class="task">${q.task}</p>
-    ${body}
-    <div class="row" style="margin-top:10px">${sqlQ ? `<button class="btn" id="runBtn" ${sqlReady ? '' : 'disabled'}>▶ Run</button>` : ''}<button class="btn g" id="chkBtn" ${L || left <= 0 || !sqlReady ? 'disabled' : ''}>✔ Check answer (${left} left)</button>${sqlQ ? `<button class="btn w" id="rstBtn" ${L ? 'disabled' : ''}>↺ Start again</button><button class="btn w" id="dataBtn">👁 Tables in this question</button>` : ''}
+    <h2 class="qh" style="margin-top:8px">${cur + 1}. ${esc(q.title)}</h2><p class="task">${q.task}</p>
+    <div class="ed"><div class="gut" id="gut"></div><textarea id="code" spellcheck="false" ${L ? 'disabled' : ''}>${esc(code)}</textarea></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="runBtn" ${sqlReady ? '' : 'disabled'}>▶ Run</button><button class="btn g" id="chkBtn" ${L || left <= 0 || !sqlReady ? 'disabled' : ''}>✔ Check answer (${left} left)</button><button class="btn w" id="rstBtn" ${L ? 'disabled' : ''}>↺ Start again</button><button class="btn w" id="dataBtn">👁 Tables in this question</button>
       <span style="flex:1"></span><button class="btn w" id="prevBtn" ${cur ? '' : 'disabled'}>◀</button><button class="btn w" id="nextBtn" ${cur < Q.length - 1 ? '' : 'disabled'}>Next ▶</button></div>
-    <div class="tip" style="margin-top:6px">${sqlQ ? 'Shortcut: Ctrl + Enter = Run. Replace every ______ before checking. End each statement with a semicolon ;' : 'Think carefully: you can check this question only once.'}</div>
+    <div class="tip" style="margin-top:6px">Shortcut: Ctrl + Enter = Run. Replace every ______ before checking. End each statement with a semicolon ;</div>
     <div class="out" id="out">${sqlReady ? '' : '<div class="msg info">Loading the SQL engine…</div>'}</div>`;
-  $('#chkBtn').onclick = checkQ; $('#prevBtn').onclick = () => { cur--; paintAll(); }; $('#nextBtn').onclick = () => { cur++; paintAll(); };
-  if (!sqlQ) {
-    $('#qpane').querySelectorAll('[data-m]').forEach((sel) => sel.onchange = () => { const a = G.parseAns(REC.answers[q.id]) || q.terms.map(() => ''); a[+sel.dataset.m] = sel.value; REC.answers[q.id] = JSON.stringify(a); save(); });
-    $('#qpane').querySelectorAll('[data-o]').forEach((o) => o.onclick = () => { if (L || left <= 0) return; REC.answers[q.id] = JSON.stringify(o.dataset.o); save(); paintQ(); });
-    if (REC.lastFb && REC.lastFb[q.id]) showFeedback(REC.lastFb[q.id]); return;
-  }
   const ta = $('#code'), gut = $('#gut'), lines = () => { gut.textContent = Array.from({ length: ta.value.split('\n').length }, (_, i) => i + 1).join('\n'); gut.scrollTop = ta.scrollTop; };
   lines(); ta.addEventListener('scroll', () => gut.scrollTop = ta.scrollTop);
   ta.addEventListener('input', () => { lines(); REC.answers[q.id] = ta.value; save(); });
@@ -247,12 +228,10 @@ function showFeedback(fb) {
     <ul class="crit">${fb.crit.map(([l, m, ok]) => `<li class="${ok ? 'y' : 'n'}">${ok ? '✅' : '❌'} <span>${l}</span><b>${m ? (ok ? m : 0) + ' / ' + m : ''}</b></li>`).join('')}</ul>`;
 }
 function checkQ() {
-  const q = Q[cur], i = cur, sqlQ = q.type === 'fill' || q.type === 'write', code = sqlQ ? $('#code').value : (REC.answers[q.id] || '');
-  if (locked() || REC.checks[i] >= maxOf(q)) return;
-  if (sqlQ && (G.blanks(code) || !code.replace(/--.*$/gm, '').trim())) { $('#out').innerHTML = '<div class="msg info">Fill in every ______ / write your SQL first. A check is not used up.</div>'; return; }
-  if (q.type === 'match' && (G.parseAns(code) || []).filter(Boolean).length < q.terms.length) { if (!confirm('Some terms have no meaning chosen. Check anyway? (one check only)')) return; }
-  if (q.type === 'mcq' && !G.parseAns(code)) { $('#out').innerHTML = '<div class="msg info">Click one option first.</div>'; return; }
-  if (!confirm(maxOf(q) === 1 ? `Question ${i + 1} has only ONE check. Check your answer now?` : `Use check ${REC.checks[i] + 1} of ${maxOf(q)} for question ${i + 1}?`)) return;
+  const q = Q[cur], code = $('#code').value, i = cur;
+  if (locked() || REC.checks[i] >= MAXC) return;
+  if (G.blanks(code) || !code.trim()) { $('#out').innerHTML = '<div class="msg info">Fill in every ______ first. A check is not used up.</div>'; return; }
+  if (!confirm(`Use check ${REC.checks[i] + 1} of ${MAXC} for question ${i + 1}?`)) return;
   const g = G.grade(q, code); REC.checks[i]++; REC.answers[q.id] = code;
   if (g.score > REC.marks[i]) { REC.marks[i] = g.score; REC.best[q.id] = code; }
   REC.lastFb ||= {}; REC.lastFb[q.id] = { score: g.score, max: q.marks, msg: g.msg, crit: g.crit, n: REC.checks[i] };
